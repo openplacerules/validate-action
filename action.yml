@@ -1,0 +1,29 @@
+name: OpenPlaceRules Validate
+description: Validate a place-rules.json (/.well-known/place-rules.json) against the OpenPlaceRules schema, with line annotations and a job summary.
+author: OpenPlaceRules contributors
+branding:
+  icon: check-circle
+  color: orange
+inputs:
+  path:
+    description: Path to the place-rules.json file, relative to the workspace.
+    required: false
+    default: .well-known/place-rules.json
+  url:
+    description: Optional URL to fetch and validate instead of a local file (for example https://your-venue.example/.well-known/place-rules.json).
+    required: false
+    default: ''
+  fail-on-warnings:
+    description: Fail the step when there are warnings (missing source or contact, expired file, unknown time zone, http links and so on), not only schema errors.
+    required: false
+    default: 'false'
+outputs:
+  valid:
+    description: '"true" if the file passes the schema, otherwise "false". Warnings do not change this.'
+  error-count:
+    description: Number of schema or JSON errors found.
+  warning-count:
+    description: Number of advisory warnings found.
+runs:
+  using: node24
+  main: dist/index.js

@@ -1,0 +1,7 @@
+{
+  "spec": "place-rules/0.1",
+  "updated": "2025-06-01T09:00:00Z",
+  "expires": "2025-07-01T00:00:00Z",
+  "place": { "name": "Example Summer Fair", "url": "http://fair.example", "timezone": "Mars/Olympus" },
+  "rules": { "drones": "prohibited", "recording": "allowed" }
+}

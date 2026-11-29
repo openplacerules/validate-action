@@ -1,0 +1,16 @@
+{
+  "spec": "place-rules/0.2",
+  "place": {
+    "name": "Example Stadium",
+    "geometry": { "type": "circle", "center": [200, 100.5], "radius_m": -5 },
+    "colour": "orange"
+  },
+  "rules": {
+    "camera_glasses": "maybe",
+    "drones": "prohibited"
+  },
+  "zones": [
+    { "name": "Pitch", "rules": { "recording": "never" }, "hours": [ { "days": ["funday"], "from": "25:00", "to": "18:00" } ] }
+  ],
+  "contact": { "email": "not-an-email" }
+}

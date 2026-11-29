@@ -1,0 +1,89 @@
+name: Self-test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/*.test.js
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Default path (.well-known/place-rules.json)
+        run: mkdir -p .well-known && cp tests/fixtures/valid/clean.json .well-known/place-rules.json
+      - id: default
+        uses: ./
+        with:
+          fail-on-warnings: true
+      - name: Expect valid, no warnings
+        run: |
+          test "${{ steps.default.outputs.valid }}" = "true"
+          test "${{ steps.default.outputs.error-count }}" = "0"
+          test "${{ steps.default.outputs.warning-count }}" = "0"
+
+      - id: museum
+        uses: ./
+        with:
+          path: tests/fixtures/valid/museum-with-zones.json
+      - name: Expect valid with warnings allowed
+        run: test "${{ steps.museum.outputs.valid }}" = "true"
+
+      - id: invalid
+        uses: ./
+        continue-on-error: true
+        with:
+          path: tests/fixtures/invalid/bad-values.json
+      - name: Expect invalid fixture to fail
+        run: |
+          test "${{ steps.invalid.outcome }}" = "failure"
+          test "${{ steps.invalid.outputs.valid }}" = "false"
+          test "${{ steps.invalid.outputs.error-count }}" -ge 9
+
+      - id: broken
+        uses: ./
+        continue-on-error: true
+        with:
+          path: tests/fixtures/invalid/broken-syntax.json
+      - name: Expect broken JSON to fail
+        run: |
+          test "${{ steps.broken.outcome }}" = "failure"
+          test "${{ steps.broken.outputs.error-count }}" = "1"
+
+      - id: warn
+        uses: ./
+        continue-on-error: true
+        with:
+          path: tests/fixtures/warn/expired.json
+          fail-on-warnings: true
+      - name: Expect warnings to fail only when asked
+        run: |
+          test "${{ steps.warn.outcome }}" = "failure"
+          test "${{ steps.warn.outputs.valid }}" = "true"
+          test "${{ steps.warn.outputs.warning-count }}" -ge 5
+
+      - id: missing
+        uses: ./
+        continue-on-error: true
+        with:
+          path: does/not/exist.json
+      - name: Expect a missing file to fail
+        run: test "${{ steps.missing.outcome }}" = "failure"
+
+      - id: url
+        uses: ./
+        with:
+          url: https://raw.githubusercontent.com/openplacerules/openplacerules.github.io/main/spec/examples/simple-cafe.json
+      - name: Expect the fetched spec example to be valid
+        run: test "${{ steps.url.outputs.valid }}" = "true"

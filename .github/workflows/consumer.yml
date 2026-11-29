@@ -1,0 +1,30 @@
+# Runs the published action the way a user would (by tag), not from ./
+name: Consumer test
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: good
+        uses: openplacerules/validate-action@v1
+        with:
+          path: tests/fixtures/valid/clean.json
+          fail-on-warnings: true
+      - id: bad
+        uses: openplacerules/validate-action@v1
+        continue-on-error: true
+        with:
+          path: tests/fixtures/invalid/bad-values.json
+      - name: Check outputs
+        run: |
+          test "${{ steps.good.outputs.valid }}" = "true"
+          test "${{ steps.bad.outcome }}" = "failure"
+          test "${{ steps.bad.outputs.valid }}" = "false"
