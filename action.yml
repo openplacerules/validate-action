@@ -1,5 +1,5 @@
 name: OpenPlaceRules Validate
-description: Validate a place-rules.json (/.well-known/place-rules.json) against the OpenPlaceRules schema, with line annotations and a job summary.
+description: Validate a place-rules.json file against the OpenPlaceRules schema, with line annotations.
 author: OpenPlaceRules contributors
 branding:
   icon: check-circle
