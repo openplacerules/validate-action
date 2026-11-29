@@ -1,5 +1,7 @@
 # OpenPlaceRules Validate
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-OpenPlaceRules%20Validate-orange?logo=github)](https://github.com/marketplace/actions/openplacerules-validate)
+
 A GitHub Action that checks a venue's `place-rules.json` (the file served at
 `/.well-known/place-rules.json`) against the [OpenPlaceRules](https://openplacerules.org) schema.
 Venues can run it before they publish, and integrators (camera glasses, robots, drones, AI capture
@@ -13,6 +15,7 @@ apps) can run it on the files they ingest.
 
 Prefer a browser? Paste or upload your file at **https://openplacerules.org/validate/**.
 API and integration docs: **https://openplacerules.org/developers/**
+On GitHub Marketplace: **https://github.com/marketplace/actions/openplacerules-validate**
 
 ## Usage
 
