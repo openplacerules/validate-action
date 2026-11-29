@@ -51,3 +51,18 @@ test('version file names the source commit', () => {
   assert.match(v.source_commit, /^[0-9a-f]{40}$/);
   assert.equal(v.spec, 'place-rules/0.1');
 });
+test('v1.1.0: the optional "openplacerules" verification proof is accepted, and checked', () => {
+  for (const f of ['valid/with-openplacerules-proof.json', 'valid/with-openplacerules-proofs.json']) {
+    const r = checkText(fx(f));
+    assert.equal(r.valid, true, f);
+    assert.deepEqual(r.warnings, [], f + ' adds no warnings');
+  }
+  const bad = checkText(fx('invalid/bad-openplacerules-proof.json'));
+  assert.equal(bad.valid, false);
+  assert.ok(bad.errors.some((e) => e.message.startsWith('$.openplacerules.id')));
+  assert.ok(bad.errors.some((e) => e.message.startsWith('$.openplacerules.token')));
+  const schema = require('../vendor/place-rules.schema.json');
+  assert.ok(schema.properties.openplacerules, 'vendored schema has the property');
+  // the original spec examples are unchanged and still pass
+  for (const f of ['valid/clean.json', 'valid/simple-cafe.json', 'valid/museum-with-zones.json', 'valid/park-polygon.json']) assert.equal(checkText(fx(f)).valid, true, f);
+});

@@ -332,6 +332,56 @@
           "pattern": "^[A-Za-z0-9_-]{16,128}$"
         }
       }
+    },
+    "openplacerules": {
+      "description": "Optional proof that this domain's owner claims one or more OpenPlaceRules registry entries (SPEC section 7.3). A file may contain only this property.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "token"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,99}$",
+              "description": "OpenPlaceRules registry entry id (the part after /p/)."
+            },
+            "token": {
+              "type": "string",
+              "pattern": "^opr-[A-Za-z0-9_-]{16,64}$",
+              "description": "Token from https://openplacerules.org/verify/ for this id and domain."
+            }
+          }
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "token"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,99}$",
+                "description": "OpenPlaceRules registry entry id (the part after /p/)."
+              },
+              "token": {
+                "type": "string",
+                "pattern": "^opr-[A-Za-z0-9_-]{16,64}$",
+                "description": "Token from https://openplacerules.org/verify/ for this id and domain."
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

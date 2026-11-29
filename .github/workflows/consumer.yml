@@ -23,8 +23,14 @@ jobs:
         continue-on-error: true
         with:
           path: tests/fixtures/invalid/bad-values.json
+      - id: proof
+        uses: openplacerules/validate-action@v1.1.0
+        with:
+          path: tests/fixtures/valid/with-openplacerules-proof.json
+          fail-on-warnings: true
       - name: Check outputs
         run: |
+          test "${{ steps.proof.outputs.valid }}" = "true"
           test "${{ steps.good.outputs.valid }}" = "true"
           test "${{ steps.bad.outcome }}" = "failure"
           test "${{ steps.bad.outputs.valid }}" = "false"

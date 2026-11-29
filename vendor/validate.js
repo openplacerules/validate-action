@@ -40,7 +40,7 @@ function validate(doc) {
   const str = (v, p, max) => { if (typeof v !== 'string') err(p, 'must be a string'); else if (max && v.length > max) err(p, `max ${max} chars`); };
 
   if (!isObj(doc)) return { valid: false, errors: ['$: must be a JSON object'] };
-  only(doc, ['spec', 'updated', 'expires', 'place', 'rules', 'zones', 'conditions', 'exceptions', 'contact', 'source', 'verification'], '$');
+  only(doc, ['spec', 'updated', 'expires', 'place', 'rules', 'zones', 'conditions', 'exceptions', 'contact', 'source', 'verification', 'openplacerules'], '$');
   for (const k of ['spec', 'place', 'rules', 'updated']) if (!(k in doc)) err('$', `missing required "${k}"`);
   if ('spec' in doc && doc.spec !== 'place-rules/0.1') err('$.spec', 'must be "place-rules/0.1"');
   if ('updated' in doc) dateTime(doc.updated, '$.updated');
@@ -100,6 +100,17 @@ function validate(doc) {
       if ('method' in v && !['well-known', 'meta', 'dns'].includes(v.method)) err('$.verification.method', 'must be well-known, meta or dns');
       if ('token' in v && !/^[A-Za-z0-9_-]{16,128}$/.test(v.token)) err('$.verification.token', 'must be 16-128 chars of A-Za-z0-9_-');
     }
+  }
+  if ('openplacerules' in doc) {
+    const o = doc.openplacerules, list = Array.isArray(o) ? o : [o];
+    if (Array.isArray(o) && (o.length < 1 || o.length > 50)) err('$.openplacerules', 'must have 1-50 items');
+    list.forEach((x, i) => {
+      const p = Array.isArray(o) ? `$.openplacerules[${i}]` : '$.openplacerules';
+      if (!isObj(x)) { err(p, 'must be an object with id and token'); return; }
+      only(x, ['id', 'token'], p);
+      if (typeof x.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(x.id)) err(p + '.id', 'must be a registry entry id (a-z, 0-9, -)');
+      if (typeof x.token !== 'string' || !/^opr-[A-Za-z0-9_-]{16,64}$/.test(x.token)) err(p + '.token', 'must be the opr-... token from /verify/');
+    });
   }
   return { valid: errors.length === 0, errors };
 }

@@ -1,0 +1,34 @@
+{
+  "spec": "place-rules/0.1",
+  "updated": "2026-11-29T09:00:00+07:00",
+  "place": {
+    "name": "Example Gallery",
+    "url": "https://gallery.example",
+    "geometry": {
+      "type": "circle",
+      "center": [
+        13.7466,
+        100.5393
+      ],
+      "radius_m": 60
+    },
+    "timezone": "Asia/Bangkok"
+  },
+  "rules": {
+    "camera_glasses": "restricted",
+    "recording": "restricted",
+    "ai_capture": "prohibited",
+    "robots": "allowed",
+    "drones": "prohibited"
+  },
+  "conditions": "Personal photos without flash are fine. Please do not record other visitors.",
+  "contact": {
+    "email": "visit@gallery.example",
+    "url": "https://gallery.example/visit"
+  },
+  "source": "https://gallery.example/visit/photography",
+  "openplacerules": {
+    "id": "example-cafe",
+    "token": "opr-QiU-KaM0sc5qJ-I1jN-EdJo9"
+  }
+}

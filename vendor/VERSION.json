@@ -2,7 +2,7 @@
   "spec": "place-rules/0.1",
   "schema_id": "https://openplacerules.org/spec/place-rules.schema.json",
   "source_repo": "https://github.com/openplacerules/openplacerules.github.io",
-  "source_commit": "e68bd8162457da62b59df0f5442ce4b804dfb81a",
+  "source_commit": "db165c2b8e624601606fb39371d18cfd3f3e7e95",
   "files": {
     "vendor/validate.js": "lib/validate.js",
     "vendor/place-rules.schema.json": "spec/place-rules.schema.json"

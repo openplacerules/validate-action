@@ -19,9 +19,11 @@ On GitHub Marketplace: **https://github.com/marketplace/actions/openplacerules-v
 
 ## Usage
 
+> **Use `@v1.1.0` for now.** It accepts the optional `"openplacerules": {"id", "token"}` property that a venue adds to its file to verify its OpenPlaceRules entry ([/verify/](https://openplacerules.org/verify/)). `@v1` and `@v1.0.x` still carry the older schema and report that property as an unknown property.
+
 ```yaml
 - uses: actions/checkout@v5
-- uses: openplacerules/validate-action@v1
+- uses: openplacerules/validate-action@v1.1.0
   with:
     path: .well-known/place-rules.json   # default
 ```
@@ -29,7 +31,7 @@ On GitHub Marketplace: **https://github.com/marketplace/actions/openplacerules-v
 Validate a live file instead of one in the repo:
 
 ```yaml
-- uses: openplacerules/validate-action@v1
+- uses: openplacerules/validate-action@v1.1.0
   with:
     url: https://your-venue.example/.well-known/place-rules.json
 ```
@@ -80,7 +82,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: rules
-        uses: openplacerules/validate-action@v1
+        uses: openplacerules/validate-action@v1.1.0
         with:
           fail-on-warnings: true
       - if: always()
@@ -88,7 +90,7 @@ jobs:
   live:
     runs-on: ubuntu-latest
     steps:
-      - uses: openplacerules/validate-action@v1
+      - uses: openplacerules/validate-action@v1.1.0
         with:
           url: https://your-venue.example/.well-known/place-rules.json
 ```
@@ -98,8 +100,11 @@ Once your file validates, see [/developers/](https://openplacerules.org/develope
 
 ## Versioning
 
-`@v1` moves with every compatible `v1.x.y` release. Pin a full tag such as `@v1.0.0` or a commit SHA if you
-need a fixed version.
+Releases have full tags (`v1.0.0`, `v1.0.1`, `v1.1.0`). The `v1` tag currently points at v1.0.0 and has not been moved to v1.1.0, so pin `@v1.1.0` (or a commit SHA) to get the current schema.
+
+- **v1.1.0**: vendors the schema with the optional `openplacerules` verification property (SPEC section 7.3) and checks its `id` and `token`. Files without it validate exactly as before.
+- **v1.0.1**: Marketplace description and README badge.
+- **v1.0.0**: first release.
 
 ## Updating the schema (maintainers)
 
