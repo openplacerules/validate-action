@@ -12,7 +12,7 @@ jobs:
   consumer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: good
         uses: openplacerules/validate-action@v1
         with:

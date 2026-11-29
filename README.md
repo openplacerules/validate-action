@@ -8,7 +8,8 @@ apps) can run it on the files they ingest.
 - Uses the same schema and validator as the site (`place-rules/0.1`), vendored in [`vendor/`](vendor/)
   with the source commit recorded in [`vendor/VERSION.json`](vendor/VERSION.json).
 - Shows each problem as an annotation on the right line of the file, plus a table in the job summary.
-- Needs nothing installed and has no build step. It's plain JavaScript on the runner's bundled Node.
+- Needs nothing installed and has no build step. It's plain JavaScript on the runner's bundled Node 24
+  (`runs.using: node24`, since GitHub has deprecated Node 20 for actions).
 
 Prefer a browser? Paste or upload your file at **https://openplacerules.org/validate/**.
 API and integration docs: **https://openplacerules.org/developers/**
@@ -16,7 +17,7 @@ API and integration docs: **https://openplacerules.org/developers/**
 ## Usage
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v5
 - uses: openplacerules/validate-action@v1
   with:
     path: .well-known/place-rules.json   # default
@@ -74,7 +75,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: rules
         uses: openplacerules/validate-action@v1
         with:
